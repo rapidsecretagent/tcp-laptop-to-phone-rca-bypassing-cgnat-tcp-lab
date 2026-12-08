@@ -245,13 +245,14 @@ s.close()
 ---
 
 ## 🌐 What If Your Phone Is Far Away? (Future Experiment)
-A mobile hotspot works great when your laptop and phone are in the same room. However, if your phone is miles away on cellular data and your laptop is on a separate Wi-Fi network, you cannot physically connect to its hotspot—and CGNAT will still block direct connections.
+A mobile hotspot works great when your laptop and phone are in the same room. However, if your phone is miles away on cellular data and your laptop is on a separate Wi-Fi network—or when both devices are connected to a free public network with client isolation—you cannot use a local hotspot, and CGNAT or AP isolation will still block direct connections.
 
-To send raw TCP packets across completely separate networks at a distance, the next step is creating an encrypted overlay tunnel using:
+To send raw TCP packets across completely separate networks at a distance (or across isolated public networks), the next step is creating an encrypted overlay tunnel using:
+
 * **Mesh VPNs (e.g., Tailscale or ZeroTier):** Installs on both your laptop and phone, giving each device a private virtual IP (like `100.x.y.z`) that punches straight through CGNAT and public firewalls peer-to-peer.
 * **Reverse Tunnels (e.g., ngrok):** Exposes a local port on your phone (`localhost:5005`) to a public TCP endpoint routed securely through an outbound connection.
 
-*(Testing raw sockets over Tailscale/ngrok across separate networks is a lab for another day!)*
+*(Testing raw sockets over Tailscale/ngrok across separate or isolated public networks is a lab for another day!)*
 
 ---
 
